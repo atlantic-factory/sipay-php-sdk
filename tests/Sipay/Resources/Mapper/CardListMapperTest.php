@@ -131,4 +131,30 @@ class CardListMapperTest extends TestCase
         $this->assertIsArray($result->getCardDetails());
         $this->assertCount(0, $result->getCardDetails());
     }
+
+    public function noCardDataProvider(): array
+    {
+        return [
+            'no data field' => [[
+                'status_code' => 100,
+                'status_description' => 'Data fetched successfully',
+            ]],
+            'null data' => [[
+                'status_code' => 100,
+                'status_description' => 'Data fetched successfully',
+                'data' => null,
+            ]],
+        ];
+    }
+
+    /**
+     * @dataProvider noCardDataProvider
+     */
+    public function testCardDetailsAreEmptyWhenTheResponseHasNoCards(array $response): void
+    {
+        $mapper = new CardListMapper(json_encode($response, JSON_THROW_ON_ERROR), new CardList());
+        $result = $mapper->mapJsonBody();
+
+        $this->assertSame([], $result->getCardDetails());
+    }
 }

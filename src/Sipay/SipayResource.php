@@ -65,7 +65,7 @@ class SipayResource
         $this->statusCode = $statusCode;
     }
 
-    public function getStatusCodeDescription(): int
+    public function getStatusCodeDescription(): ?string
     {
         return $this->statusCodeDescription;
     }

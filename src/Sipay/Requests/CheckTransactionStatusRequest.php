@@ -17,7 +17,7 @@ class CheckTransactionStatusRequest extends RequestPayload implements WithHashKe
 
     private string $invoiceId;
 
-    private bool $includePendingStatus;
+    private bool $includePendingStatus = false;
 
     public function getInvoiceId(): string
     {
