@@ -13,7 +13,7 @@ class CardList extends SipayResource
     /**
      * @var array|Card[]
      */
-    private array $cardDetails;
+    private array $cardDetails = [];
 
     public function retrieve(RetrieveCardListRequest $request): self
     {

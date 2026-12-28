@@ -12,23 +12,23 @@ class CommissionDetail
 {
     private string $title;
 
-    private ?string $cardProgram;
+    private ?string $cardProgram = null;
 
-    private ?float $merchantCommissionPercentage;
+    private ?float $merchantCommissionPercentage = null;
 
-    private ?float $merchantCommissionFixed;
+    private ?float $merchantCommissionFixed = null;
 
-    private ?float $userCommissionFixed;
+    private ?float $userCommissionFixed = null;
 
-    private ?float $userCommissionPercentage;
+    private ?float $userCommissionPercentage = null;
 
     private string $currencyCode;
 
     private int $installment;
 
-    private int $posId;
+    private ?int $posId = null;
 
-    private string $getposCardProgram;
+    private ?string $getposCardProgram = null;
 
     public function getTitle(): string
     {
@@ -42,7 +42,7 @@ class CommissionDetail
         return $this;
     }
 
-    public function getCardProgram(): string
+    public function getCardProgram(): ?string
     {
         return $this->cardProgram;
     }
@@ -54,7 +54,7 @@ class CommissionDetail
         return $this;
     }
 
-    public function getMerchantCommissionPercentage(): float
+    public function getMerchantCommissionPercentage(): ?float
     {
         return $this->merchantCommissionPercentage;
     }
@@ -66,7 +66,7 @@ class CommissionDetail
         return $this;
     }
 
-    public function getMerchantCommissionFixed(): float
+    public function getMerchantCommissionFixed(): ?float
     {
         return $this->merchantCommissionFixed;
     }
@@ -78,7 +78,7 @@ class CommissionDetail
         return $this;
     }
 
-    public function getUserCommissionFixed(): float
+    public function getUserCommissionFixed(): ?float
     {
         return $this->userCommissionFixed;
     }
@@ -90,7 +90,7 @@ class CommissionDetail
         return $this;
     }
 
-    public function getUserCommissionPercentage(): float
+    public function getUserCommissionPercentage(): ?float
     {
         return $this->userCommissionPercentage;
     }
@@ -126,7 +126,7 @@ class CommissionDetail
         return $this;
     }
 
-    public function getPosId(): int
+    public function getPosId(): ?int
     {
         return $this->posId;
     }
@@ -138,7 +138,7 @@ class CommissionDetail
         return $this;
     }
 
-    public function getGetposCardProgram(): string
+    public function getGetposCardProgram(): ?string
     {
         return $this->getposCardProgram;
     }
